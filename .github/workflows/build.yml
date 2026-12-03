@@ -9,6 +9,8 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
+      - run: unzip -q SimKelistrikan-proyek.zip -d proyek
       - run: gradle assembleDebug
+        working-directory: proyek
       - uses: actions/upload-artifact@v4
-        with: { name: SimKelistrikan-apk, path: app/build/outputs/apk/debug/app-debug.apk }
+        with: { name: SimKelistrikan-apk, path: proyek/app/build/outputs/apk/debug/app-debug.apk }
